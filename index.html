@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xilu Wang</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent:  #2563eb;
+      --accent2: #1e40af;
+      --purple:  #7c3aed;
+      --green:   #059669;
+      --bg:      #f8fafc;
+      --card:    #ffffff;
+      --text:    #1e293b;
+      --muted:   #64748b;
+      --border:  #e2e8f0;
+      --radius:  10px;
+      --shadow:  0 2px 12px rgba(0,0,0,.07);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Top Nav ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center;
+      padding: 0 2rem; height: 56px; gap: 2rem;
+    }
+    .nav-brand { font-weight: 800; font-size: 1.05rem; color: var(--text); white-space: nowrap; }
+    .nav-tabs { display: flex; height: 100%; overflow-x: auto; }
+    .nav-tabs a {
+      display: flex; align-items: center;
+      padding: 0 1.1rem; font-size: .88rem; font-weight: 500;
+      color: var(--muted); white-space: nowrap;
+      border-bottom: 3px solid transparent;
+      cursor: pointer; transition: all .15s;
+      user-select: none;
+    }
+    .nav-tabs a:hover { color: var(--accent); text-decoration: none; }
+    .nav-tabs a.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 700; }
+
+    /* ── Page ── */
+    .page { display: none; min-height: calc(100vh - 56px); }
+    .page.active { display: block; }
+    .container { max-width: 920px; margin: 0 auto; padding: 3rem 1.5rem; }
+
+    /* ── Sub Nav (Lab) ── */
+    .subnav {
+      background: white; border-bottom: 1px solid var(--border);
+      display: flex; padding: 0 1.5rem;
+    }
+    .subnav a {
+      padding: .75rem 1.1rem; font-size: .85rem; font-weight: 500;
+      color: var(--muted); border-bottom: 2px solid transparent;
+      cursor: pointer; transition: all .15s; white-space: nowrap;
+      user-select: none;
+    }
+    .subnav a:hover { color: var(--accent); text-decoration: none; }
+    .subnav a.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 700; }
+    .subpage { display: none; }
+    .subpage.active { display: block; }
+
+    /* ── Section heading ── */
+    h2 {
+      font-size: 1.45rem; font-weight: 800; margin-bottom: 1.8rem;
+      display: flex; align-items: center; gap: .7rem;
+    }
+    h2::after { content: ''; flex: 1; height: 2px; background: linear-gradient(90deg, var(--accent), transparent); border-radius: 2px; }
+    h3 { font-size: 1.05rem; font-weight: 700; margin: 2rem 0 1rem; color: var(--text); }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .card-pad { padding: 1.2rem 1.4rem; }
+
+    /* ── Badges / Tags ── */
+    .badge {
+      display: inline-block; padding: .15rem .65rem;
+      border-radius: 99px; font-size: .72rem; font-weight: 600;
+    }
+    .badge-blue  { background: #dbeafe; color: #1d4ed8; }
+    .badge-green { background: #dcfce7; color: #166534; }
+    .badge-amber { background: #fef9c3; color: #854d0e; }
+    .badge-pink  { background: #fce7f3; color: #9d174d; }
+    .badge-purple{ background: #ede9fe; color: #5b21b6; }
+
+    /* ══════════════════════════════
+       HOME
+    ══════════════════════════════ */
+    #home { background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%); }
+    .hero { display: flex; gap: 3rem; align-items: flex-start; }
+    .hero-avatar {
+      width: 120px; height: 120px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--accent), var(--purple));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.6rem; color: white; font-weight: 800;
+      box-shadow: var(--shadow);
+    }
+    .hero-info h1 { font-size: 2rem; font-weight: 800; margin-bottom: .25rem; }
+    .hero-info .sub { color: var(--muted); font-size: 1rem; margin-bottom: 1rem; }
+    .hero-btns { display: flex; gap: .7rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .42rem 1rem; border-radius: 7px; font-size: .85rem;
+      font-weight: 600; transition: all .15s; cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: white; border: none; }
+    .btn-primary:hover { background: var(--accent2); text-decoration: none; }
+    .btn-outline { border: 1.5px solid var(--border); color: var(--text); background: white; }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+    .stats-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.8rem; }
+    .stat-box {
+      background: white; border: 1px solid var(--border);
+      border-radius: var(--radius); padding: .9rem 1.3rem;
+      text-align: center; box-shadow: var(--shadow); min-width: 100px;
+    }
+    .stat-box .num { font-size: 1.8rem; font-weight: 800; color: var(--accent); }
+    .stat-box .lbl { font-size: .75rem; color: var(--muted); font-weight: 500; }
+
+    .edu-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 2.5rem; }
+    .edu-card {
+      background: white; border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius); padding: 1rem 1.3rem;
+      box-shadow: var(--shadow);
+    }
+    .edu-card .deg { font-weight: 700; }
+    .edu-card .school { color: var(--accent); font-weight: 600; font-size: .92rem; }
+    .edu-card .meta { font-size: .82rem; color: var(--muted); margin-top: .25rem; }
+
+    /* ══════════════════════════════
+       RESEARCH
+    ══════════════════════════════ */
+    .interests-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 1rem; }
+    .interest-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.3rem 1.1rem; box-shadow: var(--shadow);
+    }
+    .interest-card .ico { font-size: 1.7rem; margin-bottom: .5rem; }
+    .interest-card h4 { font-size: .9rem; font-weight: 700; margin-bottom: .3rem; }
+    .interest-card p { font-size: .82rem; color: var(--muted); }
+
+    .project-list { display: flex; flex-direction: column; gap: 1rem; }
+    .project-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.2rem 1.4rem;
+    }
+    .project-card .ph { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; margin-bottom: .4rem; }
+    .project-card .pt { font-weight: 700; font-size: .95rem; }
+    .project-card .pf { color: var(--accent); font-size: .85rem; font-weight: 600; }
+    .project-card .pd { font-size: .8rem; color: var(--muted); }
+    .project-card p  { font-size: .84rem; color: var(--muted); }
+
+    /* ══════════════════════════════
+       PUBLICATIONS
+    ══════════════════════════════ */
+    .pub-filter { display: flex; gap: .5rem; margin-bottom: 1.4rem; flex-wrap: wrap; }
+    .filter-btn {
+      padding: .3rem .9rem; border-radius: 99px; font-size: .82rem;
+      font-weight: 600; cursor: pointer; border: 1.5px solid var(--border);
+      background: white; color: var(--muted); transition: all .15s;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+
+    .pub-list { display: flex; flex-direction: column; gap: .85rem; }
+    .pub-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1rem 1.2rem; box-shadow: var(--shadow);
+    }
+    .pub-item .pt { font-weight: 700; font-size: .9rem; margin-bottom: .2rem; }
+    .pub-item .pa { color: var(--muted); font-size: .83rem; margin-bottom: .2rem; }
+    .pub-item .pv { color: var(--accent); font-style: italic; font-size: .83rem; }
+    .pub-item .tags { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .5rem; }
+
+    /* ══════════════════════════════
+       LAB
+    ══════════════════════════════ */
+    .lab-intro { display: flex; gap: 2rem; align-items: flex-start; }
+    .lab-logo {
+      width: 90px; height: 90px; border-radius: var(--radius); flex-shrink: 0;
+      background: linear-gradient(135deg, var(--accent), var(--purple));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; color: white; font-weight: 800;
+    }
+    .lab-intro-text h2 { margin-bottom: .5rem; }
+    .lab-intro-text p { color: var(--muted); font-size: .93rem; }
+
+    .members-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 1rem; }
+    .member-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.3rem 1rem;
+      box-shadow: var(--shadow); text-align: center;
+    }
+    .member-avatar {
+      width: 64px; height: 64px; border-radius: 50%; margin: 0 auto .7rem;
+      background: linear-gradient(135deg, var(--accent), var(--green));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; color: white; font-weight: 700;
+    }
+    .member-card .mn { font-weight: 700; font-size: .92rem; }
+    .member-card .mr { font-size: .8rem; color: var(--muted); }
+    .member-card .mt { font-size: .78rem; color: var(--accent); margin-top: .3rem; }
+
+    .news-list { display: flex; flex-direction: column; gap: .85rem; }
+    .news-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1rem 1.2rem;
+      box-shadow: var(--shadow); display: flex; gap: 1rem;
+    }
+    .news-date { min-width: 80px; font-size: .78rem; color: white; font-weight: 700;
+      background: var(--accent); border-radius: 6px; padding: .3rem .5rem;
+      text-align: center; height: fit-content; line-height: 1.4;
+    }
+    .news-body .nt { font-weight: 700; font-size: .88rem; }
+    .news-body .nd { font-size: .82rem; color: var(--muted); margin-top: .2rem; }
+
+    .activity-list { display: flex; flex-direction: column; gap: .85rem; }
+    .activity-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-left: 4px solid var(--green);
+      border-radius: var(--radius); padding: 1rem 1.2rem; box-shadow: var(--shadow);
+    }
+    .activity-item .at { font-weight: 700; font-size: .9rem; }
+    .activity-item .av { font-size: .82rem; color: var(--muted); margin-top: .2rem; }
+
+    /* ══════════════════════════════
+       TEACHING
+    ══════════════════════════════ */
+    .teach-list { display: flex; flex-direction: column; gap: .85rem; }
+    .teach-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1rem 1.2rem;
+      box-shadow: var(--shadow); display: flex; gap: 1.2rem;
+    }
+    .teach-period { min-width: 110px; font-size: .78rem; color: var(--muted); font-weight: 600; padding-top: .15rem; }
+    .teach-role { font-weight: 700; font-size: .88rem; }
+    .teach-place { font-size: .82rem; color: var(--accent); }
+
+    .supervision-list { display: flex; flex-direction: column; gap: .85rem; }
+    .supervision-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-left: 4px solid var(--purple);
+      border-radius: var(--radius); padding: 1rem 1.2rem; box-shadow: var(--shadow);
+    }
+    .supervision-item .sn { font-weight: 700; font-size: .9rem; }
+    .supervision-item .st { font-size: .82rem; color: var(--muted); }
+
+    /* ══════════════════════════════
+       SERVICE
+    ══════════════════════════════ */
+    .service-list { display: flex; flex-direction: column; gap: .85rem; }
+    .service-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-left: 4px solid var(--purple);
+      border-radius: var(--radius); padding: 1rem 1.2rem; box-shadow: var(--shadow);
+    }
+    .service-item .sr { font-weight: 700; font-size: .9rem; }
+    .service-item .so { font-size: .82rem; color: var(--muted); margin-top: .2rem; }
+
+    .talk-list { display: flex; flex-direction: column; gap: .85rem; }
+    .talk-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1rem 1.2rem;
+      box-shadow: var(--shadow); display: flex; gap: 1rem;
+    }
+    .talk-date { min-width: 80px; font-size: .78rem; color: var(--muted); font-weight: 600; padding-top: .15rem; }
+    .talk-title { font-weight: 700; font-size: .88rem; }
+    .talk-venue { font-size: .82rem; color: var(--accent); margin-top: .2rem; }
+
+    /* ── Photo placeholders ── */
+    .photo-placeholder {
+      background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+      border: 2px dashed #94a3b8;
+      border-radius: var(--radius);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      color: #64748b; font-size: .82rem; text-align: center;
+      gap: .4rem; cursor: pointer; transition: all .2s;
+    }
+    .photo-placeholder:hover { border-color: var(--accent); background: #eff6ff; color: var(--accent); }
+    .photo-placeholder .ph-icon { font-size: 2rem; opacity: .6; }
+    .photo-placeholder .ph-hint { font-size: .75rem; opacity: .7; }
+
+    .avatar-placeholder {
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+      border: 2px dashed #94a3b8;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      color: #64748b; cursor: pointer; transition: all .2s;
+      flex-shrink: 0;
+    }
+    .avatar-placeholder:hover { border-color: var(--accent); background: #eff6ff; }
+
+    .lab-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem; margin-top: .5rem;
+    }
+
+    /* ── Footer ── */
+    footer { text-align: center; padding: 2rem; font-size: .82rem; color: var(--muted); border-top: 1px solid var(--border); background: white; }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .hero { flex-direction: column; }
+      .lab-intro { flex-direction: column; }
+      .stat-box .num { font-size: 1.4rem; }
+      nav { padding: 0 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     TOP NAVIGATION
+══════════════════════════════════════════════ -->
+<nav>
+  <span class="nav-brand">Xilu Wang</span>
+  <div class="nav-tabs">
+    <a onclick="showPage('home')"         class="active">Home</a>
+    <a onclick="showPage('research')">    Research</a>
+    <a onclick="showPage('publications')">Publications</a>
+    <a onclick="showPage('lab')">         Lab</a>
+    <a onclick="showPage('teaching')">    Teaching</a>
+    <a onclick="showPage('service')">     Service</a>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════════════
+     HOME
+══════════════════════════════════════════════ -->
+<div class="page active" id="home">
+  <div class="container">
+
+    <!-- Hero -->
+    <div class="hero" style="margin-bottom:2.5rem">
+      <!-- 个人照片：将 photo.jpg 放到 personal_website 文件夹后取消注释下一行，并删除占位符 -->
+      <!-- <img src="photo.jpg" style="width:130px;height:130px;border-radius:50%;object-fit:cover;box-shadow:var(--shadow);flex-shrink:0"> -->
+      <div class="avatar-placeholder" style="width:130px;height:130px" title="将 photo.jpg 放入网站文件夹并更新此处">
+        <span style="font-size:2.2rem">📷</span>
+        <span style="font-size:.7rem;text-align:center;padding:0 .5rem">Add your<br>photo</span>
+      </div>
+      <div class="hero-info">
+        <h1>Xilu Wang</h1>
+        <p class="sub">Lecturer / Researcher &nbsp;·&nbsp; University of Surrey<br>
+          Trustworthy AI &amp; Data-Driven Optimization</p>
+        <div class="hero-btns">
+          <a class="btn btn-primary" href="https://github.com/xw00616" target="_blank">&#128187; GitHub</a>
+          <a class="btn btn-outline" href="https://www.linkedin.com/in/xilu-wang-519513265/" target="_blank">&#128101; LinkedIn</a>
+          <a class="btn btn-outline" href="mailto:xilu.wang@surrey.ac.uk">&#9993; Email</a>
+        </div>
+        <p style="font-size:.9rem;color:var(--muted);max-width:560px">
+          My research focuses on <strong>fair, privacy-preserving, and trustworthy machine learning</strong>
+          and data-driven optimization, with growing interests in the efficiency of large language and audio models.
+        </p>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-box"><div class="num">21</div><div class="lbl">Journal Papers</div></div>
+      <div class="stat-box"><div class="num">10</div><div class="lbl">Conference Papers</div></div>
+      <div class="stat-box"><div class="num">480+</div><div class="lbl">Top Citations</div></div>
+      <div class="stat-box"><div class="num">5</div><div class="lbl">Funded Projects</div></div>
+      <div class="stat-box"><div class="num">4</div><div class="lbl">PhD/Master Students</div></div>
+    </div>
+
+    <!-- Education -->
+    <h2 style="margin-top:3rem">Education</h2>
+    <div class="edu-list">
+      <div class="edu-card">
+        <div class="deg">PhD, Computer Science</div>
+        <div class="school">University of Surrey, Guildford, UK</div>
+        <div class="meta">Jan 2019 – Jun 2022 &nbsp;·&nbsp; Supervisors: Prof. Yaochu Jin; Dr. Sebastian Schmitt &amp; Dr. Markus Olhofer (Honda Research Institute Europe)</div>
+      </div>
+      <div class="edu-card">
+        <div class="deg">M.S., Electronics and Communication Engineering</div>
+        <div class="school">Xidian University, Xi'an, China</div>
+        <div class="meta">
+          Sep 2016 – Jun 2019 &nbsp;·&nbsp;
+          <span class="badge badge-blue">GPA 4/5</span>
+          <span class="badge badge-blue">Rank 35/590</span>
+          <span class="badge badge-green">National Scholarship 2019</span>
+        </div>
+      </div>
+      <div class="edu-card">
+        <div class="deg">B.S., Electronic and Information Engineering</div>
+        <div class="school">Harbin Institute of Technology, China</div>
+        <div class="meta">Sep 2012 – Jul 2016 &nbsp;·&nbsp; <span class="badge badge-blue">GPA 4/5</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     RESEARCH
+══════════════════════════════════════════════ -->
+<div class="page" id="research">
+  <div class="container">
+
+    <h2>Research Interests</h2>
+    <div class="interests-grid">
+      <div class="interest-card">
+        <div class="ico">🎯</div>
+        <h4>Multi-Objective Optimization</h4>
+        <p>Bayesian optimization, surrogate-assisted evolutionary algorithms, expensive black-box optimization</p>
+      </div>
+      <div class="interest-card">
+        <div class="ico">🔒</div>
+        <h4>Trustworthy AI</h4>
+        <p>Federated learning, fair and privacy-preserving optimization, differential privacy</p>
+      </div>
+      <div class="interest-card">
+        <div class="ico">🧠</div>
+        <h4>Efficient LLMs</h4>
+        <p>Parameter-efficient training, speculative decoding, large language model optimization</p>
+      </div>
+      <div class="interest-card">
+        <div class="ico">🎵</div>
+        <h4>Audio AI</h4>
+        <p>Audio deepfake detection, audio language models, self-evolving audio systems</p>
+      </div>
+    </div>
+
+    <h2 style="margin-top:3rem">Funded Projects</h2>
+    <div class="project-list">
+
+      <div class="project-card">
+        <div class="ph">
+          <div>
+            <div class="pt">Federated Self-supervised Learning Framework for Diatom Classification</div>
+            <div class="pf">Surrey–Adelaide Partnership Fund &nbsp;·&nbsp; £10,000</div>
+          </div>
+          <div class="pd">Apr 2025 – Feb 2026</div>
+        </div>
+        <p>Novel federated self-supervised learning combining privacy-preserving federated learning with self-supervised pre-training for marine diatom classification. <strong>Role: Principal Investigator</strong></p>
+      </div>
+
+      <div class="project-card">
+        <div class="ph">
+          <div>
+            <div class="pt">Fair, Privacy-Preserving, and Trustworthy ML &amp; Data-Driven Optimization</div>
+            <div class="pf">University of Surrey &nbsp;·&nbsp; £20,000</div>
+          </div>
+          <div class="pd">Jan 2019 – Apr 2022</div>
+        </div>
+        <p>Development and application of fair, privacy-preserving, and trustworthy machine learning and data-driven optimization algorithms. <strong>Role: Principal Investigator</strong></p>
+      </div>
+
+      <div class="project-card">
+        <div class="ph">
+          <div>
+            <div class="pt">Surrogate-Based Runtime Difference Mitigation in Asynchronous Multi-Disciplinary Search</div>
+            <div class="pf">Honda Research Institute Europe &nbsp;·&nbsp; £107,099</div>
+          </div>
+          <div class="pd">Jan 2019 – Apr 2022</div>
+        </div>
+        <p>Novel surrogate-based approaches for multi-objective car design optimization with asynchronous evaluations and varying time complexities. <strong>Role: Lead Researcher</strong></p>
+      </div>
+
+      <div class="project-card">
+        <div class="ph">
+          <div>
+            <div class="pt">Multi-Source Side Information Fusion Assisted Bayesian Optimization</div>
+            <div class="pf">Royal Society &nbsp;·&nbsp; £12,000 &nbsp;·&nbsp; Grant IEC\NSFC\170279</div>
+          </div>
+          <div class="pd">Jan 2019 – Mar 2022</div>
+        </div>
+        <p>Knowledge transfer and expert insights for turbine engine energy efficiency optimization using ML surrogates for expensive numerical simulations. <strong>Role: Algorithm Lead</strong></p>
+      </div>
+
+      <div class="project-card">
+        <div class="ph">
+          <div>
+            <div class="pt">Autocrane: Level 3 Autonomy on a Log Yard Crane</div>
+            <div class="pf">PSIORI GmbH &amp; Bielefeld University &nbsp;·&nbsp; €16,800</div>
+          </div>
+          <div class="pd">Jan 2023 – Sep 2023</div>
+        </div>
+        <p>AI system for 350-ton timber loading crane automation. Federated learning for real-time object detection and segmentation (unique worldwide scale). <strong>Role: Co-PI &amp; Supervisor</strong></p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PUBLICATIONS
+══════════════════════════════════════════════ -->
+<div class="page" id="publications">
+  <div class="container">
+    <h2>Publications</h2>
+
+    <div class="pub-filter">
+      <button class="filter-btn active" onclick="filterPubs('all',this)">All (31)</button>
+      <button class="filter-btn" onclick="filterPubs('journal',this)">Journal (21)</button>
+      <button class="filter-btn" onclick="filterPubs('conference',this)">Conference (10)</button>
+      <button class="filter-btn" onclick="filterPubs('highlighted',this)">Highly Cited</button>
+    </div>
+
+    <div class="pub-list" id="pub-list">
+
+      <div class="pub-item" data-type="journal highlighted">
+        <div class="pt">Recent Advances in Bayesian Optimization</div>
+        <div class="pa"><strong>Xilu Wang</strong>, Yaochu Jin, Sebastian Schmitt, Markus Olhofer</div>
+        <div class="pv">ACM Computing Surveys, 55(13s):1–36, 2023 &nbsp;·&nbsp; IF 16.6</div>
+        <div class="tags"><span class="badge badge-blue">JCR Q1</span><span class="badge badge-pink">480 citations</span></div>
+      </div>
+
+      <div class="pub-item" data-type="journal highlighted">
+        <div class="pt">Evolutionary Optimization of High-Dimensional Multiobjective and Many-Objective Expensive Problems Assisted by a Dropout Neural Network</div>
+        <div class="pa">Dan Guo, <strong>Xilu Wang</strong>, Kailai Gao, Yaochu Jin, et al.</div>
+        <div class="pv">IEEE Transactions on Systems, Man, and Cybernetics: Systems, 52(4):2084–2097, 2021 &nbsp;·&nbsp; IF 8.7</div>
+        <div class="tags"><span class="badge badge-blue">JCR Q1</span><span class="badge badge-pink">161 citations</span></div>
+      </div>
+
+      <div class="pub-item" data-type="journal highlighted">
+        <div class="pt">An Adaptive Bayesian Approach to Surrogate-Assisted Evolutionary Multi-Objective Optimization</div>
+        <div class="pa"><strong>Xilu Wang</strong>, Yaochu Jin, Sebastian Schmitt, Markus Olhofer</div>
+        <div class="pv">Information Sciences, 519:317–331, 2020 &nbsp;·&nbsp; IF 8.1</div>
+        <div class="tags"><span class="badge badge-blue">JCR Q1</span><span class="badge badge-pink">148 citations</span></div>
+      </div>
+
+      <div class="pub-item" data-type="journal highlighted">
+        <div class="pt">A Modified Whale Optimization Algorithm for Large-Scale Global Optimization Problems</div>
+        <div class="pa">Yongjun Sun, <strong>Xilu Wang</strong>, Yahuan Chen, Zujun Liu</div>
+        <div class="pv">Expert Systems with Applications, 114:563–577, 2018 &nbsp;·&nbsp; IF 8.5</div>
+        <div class="tags"><span class="badge badge-blue">JCR Q1</span><span class="badge badge-pink">253 citations</span></div>
+      </div>
+
+      <div class="pub-item" data-type="journal">
+        <div class="pt">LOST: Low-rank and Sparse Pre-training for Large Language Models</div>
+        <div class="pa">Jiaxi Li, Lu Yin, Li Shen, ..., <strong>Xilu Wang</strong></div>
+        <div class="pv">arXiv preprint arXiv:2508.02668, 2025</div>
+      </div>
+
+      <div class="pub-item" data-type="journal">
+        <div class="pt">A Large-Scale Expensive Optimization Algorithm with a Multi-View Synthetic Sampling</div>
+        <div class="pa">Kaili Zhao, <strong>Xilu Wang</strong>, Chaoli Sun, Yaochu Jin</div>
+        <div class="pv">IEEE Transactions on Evolutionary Computation, 2025 &nbsp;·&nbsp; IF 14.3</div>
+        <div class="tags"><span class="badge badge-blue">JCR Q1</span></div>
+      </div>
+
+      <div class="pub-item" data-type="journal">
+        <div class="pt">Efficient Large-Scale Expensive Optimization via Surrogate-Assisted Sub-Problem Selection</div>
+        <div class="pa">Kaili Zhao, <strong>Xilu Wang</strong>, Chaoli Sun, Yaochu Jin, Asad Hayat</div>
+        <div class="pv">IEEE Transactions on Evolutionary Computation, 2025 &nbsp;·&nbsp; IF 14.3</div>
+        <div class="tags"><span class="badge badge-blue">JCR Q1</span></div>
+      </div>
+
+      <div class="pub-item" data-type="journal">
+        <div class="pt">Towards Fairness-Aware Multi-Objective Optimization</div>
+        <div class="pa">Guo Yu, Lianbo Ma, <strong>Xilu Wang</strong>, Wei Du, Wenli Du, Yaochu Jin</div>
+        <div class="pv">Complex &amp; Intelligent Systems, 11(1):50, 2025 &nbsp;·&nbsp; IF 14.3</div>
+        <div class="tags"><span class="badge badge-blue">JCR Q1</span></div>
+      </div>
+
+      <div class="pub-item" data-type="journal">
+        <div class="pt">Distilling Ensemble Surrogates for Federated Data-Driven Many-Task Optimization</div>
+        <div class="pa"><strong>Xilu Wang</strong>, Yaochu Jin</div>
+        <div class="pv">IEEE Transactions on Evolutionary Computation, 2024 &nbsp;·&nbsp; IF 14.3</div>
+        <div class="tags"><span class="badge badge-blue">JCR Q1</span></div>
+      </div>
+
+      <div class="pub-item" data-type="journal">
+        <div class="pt">DP-FSAEA: Differential Privacy for Federated Surrogate-Assisted Evolutionary Algorithms</div>
+        <div class="pa">Yuping Yan, <strong>Xilu Wang</strong>, Péter Ligeti, Yaochu Jin</div>
+        <div class="pv">IEEE Transactions on Evolutionary Computation, 2024 &nbsp;·&nbsp; IF 14.3</div>
+        <div class="tags"><span class="badge badge-blue">JCR Q1</span></div>
+      </div>
+
+      <div class="pub-item" data-type="journal">
+        <div class="pt">Alleviating Search Bias in Bayesian Evolutionary Optimization with Many Heterogeneous Objectives</div>
+        <div class="pa"><strong>Xilu Wang</strong>, Yaochu Jin, Sebastian Schmitt, Markus Olhofer</div>
+        <div class="pv">IEEE Transactions on Systems, Man, and Cybernetics: Systems, 2023 &nbsp;·&nbsp; IF 8.7</div>
+        <div class="tags"><span class="badge badge-blue">JCR Q1</span></div>
+      </div>
+
+      <div class="pub-item" data-type="journal">
+        <div class="pt">Federated Many-Task Bayesian Optimization</div>
+        <div class="pa">Hangyu Zhu, <strong>Xilu Wang</strong>, Yaochu Jin</div>
+        <div class="pv">IEEE Transactions on Evolutionary Computation, 2023 &nbsp;·&nbsp; IF 14.3</div>
+        <div class="tags"><span class="badge badge-blue">JCR Q1</span></div>
+      </div>
+
+      <div class="pub-item" data-type="journal">
+        <div class="pt">Personalized Bayesian Optimization for Noisy Problems</div>
+        <div class="pa"><strong>Xilu Wang</strong>, Yaochu Jin</div>
+        <div class="pv">Complex &amp; Intelligent Systems, 2023 &nbsp;·&nbsp; IF 5.8</div>
+        <div class="tags"><span class="badge badge-amber">JCR Q2</span></div>
+      </div>
+
+      <div class="pub-item" data-type="journal">
+        <div class="pt">Secure Federated Evolutionary Optimization — A Survey</div>
+        <div class="pa">Qiqi Liu, Yuping Yan, Yaochu Jin, <strong>Xilu Wang</strong>, et al.</div>
+        <div class="pv">Engineering, 2023 &nbsp;·&nbsp; IF 12.8</div>
+        <div class="tags"><span class="badge badge-blue">JCR Q1</span></div>
+      </div>
+
+      <div class="pub-item" data-type="journal">
+        <div class="pt">Transfer Learning Based Surrogate Assisted Evolutionary Bi-objective Optimization for Objectives with Different Evaluation Times</div>
+        <div class="pa"><strong>Xilu Wang</strong>, Yaochu Jin, Sebastian Schmitt, Markus Olhofer, Richard Allmendinger</div>
+        <div class="pv">Knowledge-Based Systems, 227:107190, 2021 &nbsp;·&nbsp; IF 8.8</div>
+        <div class="tags"><span class="badge badge-blue">JCR Q1</span></div>
+      </div>
+
+      <div class="pub-item" data-type="journal">
+        <div class="pt">Transfer Learning Based Co-Surrogate Assisted Evolutionary Bi-Objective Optimization for Objectives with Non-Uniform Evaluation Times</div>
+        <div class="pa"><strong>Xilu Wang</strong>, Yaochu Jin, Sebastian Schmitt, Markus Olhofer</div>
+        <div class="pv">Evolutionary Computation, 30(2):221–251, 2022 &nbsp;·&nbsp; IF 6.8</div>
+        <div class="tags"><span class="badge badge-blue">JCR Q1</span></div>
+      </div>
+
+      <div class="pub-item" data-type="journal">
+        <div class="pt">Knowledge Transfer Based on Particle Filters for Multi-objective Optimization</div>
+        <div class="pa"><strong>Xilu Wang</strong>, Yaochu Jin</div>
+        <div class="pv">Mathematical and Computational Applications, 28(1), 2023 &nbsp;·&nbsp; IF 1.9</div>
+        <div class="tags"><span class="badge badge-amber">JCR Q2</span></div>
+      </div>
+
+      <div class="pub-item" data-type="journal">
+        <div class="pt">FocusNet-CL: A Deep Learning Approach for Clarity Assessment of Laser Direct Writing Blank Samples</div>
+        <div class="pa">Liang He, <strong>Xilu Wang</strong>, Jingsong Wei</div>
+        <div class="pv">Optics Communications, 2025</div>
+      </div>
+
+      <div class="pub-item" data-type="conference">
+        <div class="pt">Efficient Federated Bayesian Optimization with Symbolic Regression Model</div>
+        <div class="pa"><strong>Xilu Wang</strong>, Kaifeng Yang, Peng Liao, Mengxuan Zhang, Yaochu Jin</div>
+        <div class="pv">IEEE Congress on Evolutionary Computation (CEC), 2025</div>
+        <div class="tags"><span class="badge badge-green">Conference</span></div>
+      </div>
+
+      <div class="pub-item" data-type="conference">
+        <div class="pt">Surrogate-Assisted Evolutionary Neural Architecture Search with Architecture Knowledge Transfer</div>
+        <div class="pa">Peng Liao, <strong>Xilu Wang</strong>, Yaochu Jin, Chaoli Sun, Wenli Du</div>
+        <div class="pv">IEEE Congress on Evolutionary Computation (CEC), 2025</div>
+        <div class="tags"><span class="badge badge-green">Conference</span></div>
+      </div>
+
+      <div class="pub-item" data-type="conference">
+        <div class="pt">MO-EMT-NAS: Multi-objective Continuous Transfer of Architectural Knowledge Between Tasks from Different Datasets</div>
+        <div class="pa">Peng Liao, <strong>Xilu Wang</strong>, Yaochu Jin, Wenli Du</div>
+        <div class="pv">European Conference on Computer Vision (ECCV), 2024</div>
+        <div class="tags"><span class="badge badge-green">Conference</span></div>
+      </div>
+
+      <div class="pub-item" data-type="conference">
+        <div class="pt">A Graph Neural Network Assisted Evolutionary Algorithm for Expensive Multi-Objective Optimization</div>
+        <div class="pa">Xiangyu Wang, <strong>Xilu Wang</strong>, Yaochu Jin, Rückert Ulrich</div>
+        <div class="pv">IEEE Congress on Evolutionary Computation (CEC), 2024</div>
+        <div class="tags"><span class="badge badge-green">Conference</span></div>
+      </div>
+
+      <div class="pub-item" data-type="conference">
+        <div class="pt">Federated Bayesian Optimization for Privacy-Preserving Neural Architecture Search</div>
+        <div class="pa">Shiqing Liu, <strong>Xilu Wang</strong>, Yaochu Jin</div>
+        <div class="pv">IEEE Congress on Evolutionary Computation (CEC), 2023</div>
+        <div class="tags"><span class="badge badge-green">Conference</span></div>
+      </div>
+
+      <div class="pub-item" data-type="conference highlighted">
+        <div class="pt">Transfer Learning for Gaussian Process Assisted Evolutionary Bi-objective Optimization for Objectives with Different Evaluation Times</div>
+        <div class="pa"><strong>Xilu Wang</strong>, Yaochu Jin, Sebastian Schmitt, Markus Olhofer</div>
+        <div class="pv">Genetic and Evolutionary Computation Conference (GECCO), 2020</div>
+        <div class="tags"><span class="badge badge-green">Conference</span><span class="badge badge-pink">29 citations</span></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     LAB
+══════════════════════════════════════════════ -->
+<div class="page" id="lab">
+
+  <!-- Sub-navigation -->
+  <div class="subnav">
+    <a onclick="showSubpage('lab-overview',  this)" class="active">Overview</a>
+    <a onclick="showSubpage('lab-members',   this)">Members</a>
+    <a onclick="showSubpage('lab-news',      this)">News</a>
+    <a onclick="showSubpage('lab-activities',this)">Activities</a>
+  </div>
+
+  <!-- Overview -->
+  <div class="subpage active" id="lab-overview">
+    <div class="container">
+      <div class="lab-intro" style="margin-bottom:2.5rem">
+        <!-- Lab Logo -->
+        <img src="logo.svg" alt="TAIL Lab Logo"
+             style="width:100px;height:100px;border-radius:var(--radius);flex-shrink:0;box-shadow:var(--shadow)">
+        <div class="lab-intro-text">
+          <h2>Trustworthy AI Lab</h2>
+          <p>
+            We are a research group at the <strong>University of Surrey</strong> dedicated to building
+            <em>fair, privacy-preserving, and reliable</em> AI systems. Our work spans data-driven
+            optimization, federated learning, efficient large language models, and audio AI.
+            We collaborate with leading institutions including Honda Research Institute Europe,
+            Bielefeld University, and the University of Adelaide.
+          </p>
+        </div>
+      </div>
+
+      <h2>Research Directions</h2>
+      <div class="interests-grid">
+        <div class="interest-card">
+          <div class="ico">🔒</div>
+          <h4>Privacy &amp; Fairness</h4>
+          <p>Federated learning, differential privacy, fairness-aware optimization</p>
+        </div>
+        <div class="interest-card">
+          <div class="ico">🎯</div>
+          <h4>Expensive Optimization</h4>
+          <p>Surrogate-assisted evolutionary algorithms, Bayesian optimization, multi-task learning</p>
+        </div>
+        <div class="interest-card">
+          <div class="ico">🧠</div>
+          <h4>Efficient AI Models</h4>
+          <p>Parameter-efficient training for LLMs, speculative decoding, model compression</p>
+        </div>
+        <div class="interest-card">
+          <div class="ico">🎵</div>
+          <h4>Audio AI</h4>
+          <p>Deepfake detection, self-evolving audio systems, audio language models</p>
+        </div>
+      </div>
+
+      <!-- Lab Photos -->
+      <h2 style="margin-top:3rem">Lab Photos</h2>
+      <div class="lab-photo-grid">
+        <!-- 替换方式：将图片放入网站文件夹，把占位符改为 <img src="lab1.jpg" style="width:100%;height:180px;object-fit:cover;border-radius:var(--radius)"> -->
+        <div class="photo-placeholder" style="height:180px">
+          <span class="ph-icon">🏛️</span>
+          <span>Lab / Office</span>
+          <span class="ph-hint">Replace with lab1.jpg</span>
+        </div>
+        <div class="photo-placeholder" style="height:180px">
+          <span class="ph-icon">👥</span>
+          <span>Team Photo</span>
+          <span class="ph-hint">Replace with lab2.jpg</span>
+        </div>
+        <div class="photo-placeholder" style="height:180px">
+          <span class="ph-icon">🎤</span>
+          <span>Conference / Talk</span>
+          <span class="ph-hint">Replace with lab3.jpg</span>
+        </div>
+        <div class="photo-placeholder" style="height:180px">
+          <span class="ph-icon">🔬</span>
+          <span>Research Activity</span>
+          <span class="ph-hint">Replace with lab4.jpg</span>
+        </div>
+      </div>
+
+      <div style="margin-top:2.5rem;padding:1.5rem;background:white;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)">
+        <h3 style="margin:0 0 .8rem">We are recruiting!</h3>
+        <p style="font-size:.9rem;color:var(--muted)">
+          We welcome motivated PhD students, postdocs, and visiting researchers interested in
+          trustworthy AI and data-driven optimization. Please send your CV and research statement to
+          <a href="mailto:xilu.wang@surrey.ac.uk">xilu.wang@surrey.ac.uk</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Members -->
+  <div class="subpage" id="lab-members">
+    <div class="container">
+      <h2>Lab Members</h2>
+
+      <h3>Principal Investigator</h3>
+      <div class="members-grid">
+        <div class="member-card">
+          <!-- 替换为真实照片：<img src="xilu.jpg" style="width:64px;height:64px;border-radius:50%;object-fit:cover;margin:0 auto .7rem"> -->
+          <div class="avatar-placeholder" style="width:64px;height:64px;margin:0 auto .7rem;font-size:.65rem" title="Add xilu.jpg">📷</div>
+          <div class="mn">Xilu Wang</div>
+          <div class="mr">Principal Investigator</div>
+          <div class="mt">University of Surrey</div>
+        </div>
+      </div>
+
+      <h3>PhD Students</h3>
+      <div class="members-grid">
+        <div class="member-card">
+          <div class="avatar-placeholder" style="width:64px;height:64px;margin:0 auto .7rem;font-size:.65rem" title="Add jiaxi.jpg">📷</div>
+          <div class="mn">Jiaxi Li</div>
+          <div class="mr">PhD Student</div>
+          <div class="mt">Efficient Machine Learning · May 2024–</div>
+        </div>
+        <!-- 新增成员：复制上面的 member-card 块 -->
+      </div>
+
+      <h3>Alumni</h3>
+      <div class="members-grid">
+        <div class="member-card">
+          <div class="member-avatar" style="background:linear-gradient(135deg,#059669,#2563eb)">SL</div>
+          <div class="mn">Scheu Louis Lamar</div>
+          <div class="mr">Master (Alumni)</div>
+          <div class="mt">Federated Learning in Object Detection · Bielefeld 2023–2024</div>
+        </div>
+        <div class="member-card">
+          <div class="member-avatar" style="background:linear-gradient(135deg,#d97706,#059669)">AA</div>
+          <div class="mn">Abel Alexander</div>
+          <div class="mr">Master (Distinction, Alumni)</div>
+          <div class="mt">Bayesian Algorithms · Surrey 2021–2022 · Now at Bank of America</div>
+        </div>
+        <div class="member-card">
+          <div class="member-avatar" style="background:linear-gradient(135deg,#db2777,#7c3aed)">AK</div>
+          <div class="mn">Adrian Kruse</div>
+          <div class="mr">Bachelor (Alumni)</div>
+          <div class="mt">Bayesian Multi-objective Optimization · Bielefeld 2023</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- News -->
+  <div class="subpage" id="lab-news">
+    <div class="container">
+      <h2>Lab News</h2>
+      <div class="news-list">
+
+        <div class="news-item">
+          <div class="news-date">Apr<br>2025</div>
+          <div class="news-body">
+            <div class="nt">New project funded: Federated Self-supervised Learning for Diatom Classification</div>
+            <div class="nd">Surrey–Adelaide Partnership Fund awarded £10,000 for collaboration between University of Surrey and University of Adelaide.</div>
+          </div>
+        </div>
+
+        <div class="news-item">
+          <div class="news-date">2025</div>
+          <div class="news-body">
+            <div class="nt">Paper accepted: LOST — Low-rank and Sparse Pre-training for LLMs</div>
+            <div class="nd">New work on efficient LLM pre-training published as arXiv preprint.</div>
+          </div>
+        </div>
+
+        <div class="news-item">
+          <div class="news-date">2025</div>
+          <div class="news-body">
+            <div class="nt">Two papers accepted at IEEE CEC 2025</div>
+            <div class="nd">Papers on Federated Bayesian Optimization and Surrogate-Assisted NAS accepted.</div>
+          </div>
+        </div>
+
+        <div class="news-item">
+          <div class="news-date">Jul<br>2024</div>
+          <div class="news-body">
+            <div class="nt">Invited Talk at IEEE WCCI 2024, Yokohama</div>
+            <div class="nd">Presented "Bayesian Optimization for Expensive Multi-objective Heterogeneous Optimization" and chaired two sessions.</div>
+          </div>
+        </div>
+
+        <div class="news-item">
+          <div class="news-date">2024</div>
+          <div class="news-body">
+            <div class="nt">Paper accepted at ECCV 2024</div>
+            <div class="nd">MO-EMT-NAS: Multi-objective Continuous Transfer of Architectural Knowledge accepted at the 18th European Conference on Computer Vision.</div>
+          </div>
+        </div>
+
+        <div class="news-item">
+          <div class="news-date">Jun<br>2023</div>
+          <div class="news-body">
+            <div class="nt">Outstanding Presentation Award at ABCP 2023</div>
+            <div class="nd">Received award for presentation on "Federated Many-Task Bayesian Optimization" at the Annual Conference PhD &amp; Postdoc Forum.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Activities -->
+  <div class="subpage" id="lab-activities">
+    <div class="container">
+      <h2>Lab Activities</h2>
+
+      <h3>Conference Organisation</h3>
+      <div class="activity-list">
+        <div class="activity-item">
+          <div class="at">Chair — Special Session on ML Assisted Heuristics for Combinatorial Optimization</div>
+          <div class="av">IEEE World Congress on Computational Intelligence 2024, Yokohama, Japan</div>
+        </div>
+        <div class="activity-item">
+          <div class="at">Chair — Workshop on Privacy-Preserving and Fairness-Aware Optimization</div>
+          <div class="av">IEEE World Congress on Computational Intelligence 2024, Yokohama, Japan</div>
+        </div>
+        <div class="activity-item">
+          <div class="at">Chair — Special Session on Security, Privacy Protection, and Fairness Optimization</div>
+          <div class="av">IEEE Congress on Evolutionary Computation 2023, Chicago, USA</div>
+        </div>
+        <div class="activity-item">
+          <div class="at">Chair — Workshop on Data-Driven Optimization in Machine Learning</div>
+          <div class="av">AJCAI Australasian Joint Conference on Artificial Intelligence 2023</div>
+        </div>
+        <div class="activity-item">
+          <div class="at">Publication Chair — 5th International Conference on Data-Driven Optimization of Complex Systems (DOCS'2023)</div>
+          <div class="av">Tianjin, China, 2023</div>
+        </div>
+      </div>
+
+      <h3>Editorial Roles</h3>
+      <div class="activity-list">
+        <div class="activity-item">
+          <div class="at">Guest Editor — Special Issue on Data-Driven Evolutionary Computation</div>
+          <div class="av">ACM Transactions on Evolutionary Learning and Optimization · 15 submissions managed</div>
+        </div>
+      </div>
+
+      <h3>Invited Talks</h3>
+      <div class="activity-list">
+        <div class="activity-item">
+          <div class="at">Bayesian Optimization for Expensive Multi-objective Heterogeneous Optimization</div>
+          <div class="av">IEEE World Congress on Computational Intelligence 2024 · Jul 2024</div>
+        </div>
+        <div class="activity-item">
+          <div class="at">Federated Many-Task Bayesian Optimization <span class="badge badge-pink" style="margin-left:.5rem">Outstanding Presentation Award</span></div>
+          <div class="av">ABCP 2023 Annual Conference (PhD &amp; Postdoc Forum, AI &amp; Cyber Security Track) · Jun 2023</div>
+        </div>
+        <div class="activity-item">
+          <div class="at">Knowledge Transfer Based on Particle Filters for Multi-objective Optimization</div>
+          <div class="av">PPSN 2022 Workshop on Parallelism in Knowledge Transfer · Sep 2022</div>
+        </div>
+        <div class="activity-item">
+          <div class="at">Transfer Learning for Gaussian Process Assisted Evolutionary Bi-objective Optimization</div>
+          <div class="av">Genetic and Evolutionary Computation Conference (GECCO) 2020 · Jul 2020</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     TEACHING
+══════════════════════════════════════════════ -->
+<div class="page" id="teaching">
+  <div class="container">
+
+    <h2>Teaching Experience</h2>
+    <div class="teach-list">
+      <div class="teach-item">
+        <div class="teach-period">Apr 2022 – Apr 2024</div>
+        <div>
+          <div class="teach-role">Scientific Researcher</div>
+          <div class="teach-place">Bielefeld University — NICE Research Group (Prof. Yaochu Jin)</div>
+        </div>
+      </div>
+      <div class="teach-item">
+        <div class="teach-period">Apr – Jul 2023</div>
+        <div>
+          <div class="teach-role">Tutor — Evolutionary Optimization and Learning (392124)</div>
+          <div class="teach-place">Bielefeld University · 20 students</div>
+        </div>
+      </div>
+      <div class="teach-item">
+        <div class="teach-period">Apr – Aug 2022</div>
+        <div>
+          <div class="teach-role">Teaching Assistant — Privacy-Preserving Federated Learning (392274)</div>
+          <div class="teach-place">Bielefeld University</div>
+        </div>
+      </div>
+      <div class="teach-item">
+        <div class="teach-period">Sep – Dec 2022</div>
+        <div>
+          <div class="teach-role">Teaching Assistant — Evolutionary Optimization and Learning (392124)</div>
+          <div class="teach-place">Bielefeld University</div>
+        </div>
+      </div>
+      <div class="teach-item">
+        <div class="teach-period">Sep – Dec 2020</div>
+        <div>
+          <div class="teach-role">Teaching Assistant — Programming for Computational Intelligence (COM3013)</div>
+          <div class="teach-place">University of Surrey · 35 students</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:3rem">Student Supervision</h2>
+    <div class="supervision-list">
+      <div class="supervision-item">
+        <div class="sn">Jiaxi Li &nbsp;<span class="badge badge-purple">PhD · Ongoing</span></div>
+        <div class="st">Efficient Machine Learning · University of Surrey · May 2024–</div>
+      </div>
+      <div class="supervision-item">
+        <div class="sn">Scheu Louis Lamar &nbsp;<span class="badge badge-blue">Master</span></div>
+        <div class="st">Federated Learning in Object Detection · Bielefeld University · Sep 2023 – Sep 2024</div>
+      </div>
+      <div class="supervision-item">
+        <div class="sn">Adrian Kruse &nbsp;<span class="badge badge-blue">Bachelor</span></div>
+        <div class="st">Bayesian Multi-objective Evolutionary Optimization · Bielefeld University · Jan – Sep 2023</div>
+      </div>
+      <div class="supervision-item">
+        <div class="sn">Abel Alexander &nbsp;<span class="badge badge-green">Master · Distinction</span></div>
+        <div class="st">A Comparative Study of Bayesian Algorithms on Expensive Optimization · University of Surrey · Sep 2021 – Sep 2022 · Now at Bank of America</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     SERVICE
+══════════════════════════════════════════════ -->
+<div class="page" id="service">
+  <div class="container">
+
+    <h2>Leadership &amp; Service</h2>
+    <div class="service-list">
+      <div class="service-item">
+        <div class="sr">Vice Chair — Task Force: Data-Driven Evolutionary Optimization of Expensive Problems</div>
+        <div class="so">The Evolutionary Computation Technical Committee (ECTC)</div>
+      </div>
+      <div class="service-item">
+        <div class="sr">Chair — Special Session on Machine Learning Assisted Heuristics for Combinatorial Optimization</div>
+        <div class="so">IEEE World Congress on Computational Intelligence 2024, Yokohama, Japan · 10+ papers reviewed and presented</div>
+      </div>
+      <div class="service-item">
+        <div class="sr">Chair — Workshop on Privacy-Preserving and Fairness-Aware Optimization</div>
+        <div class="so">IEEE World Congress on Computational Intelligence 2024, Yokohama, Japan</div>
+      </div>
+      <div class="service-item">
+        <div class="sr">Chair — Special Session on Security, Privacy Protection, and Fairness Optimization</div>
+        <div class="so">IEEE Congress on Evolutionary Computation 2023, Chicago, USA</div>
+      </div>
+      <div class="service-item">
+        <div class="sr">Guest Editor — Special Issue on Data-Driven Evolutionary Computation</div>
+        <div class="so">ACM Transactions on Evolutionary Learning and Optimization · 15 submissions</div>
+      </div>
+      <div class="service-item">
+        <div class="sr">Chair — Workshop on Data-Driven Optimization in Machine Learning</div>
+        <div class="so">AJCAI Australasian Joint Conference on Artificial Intelligence 2023</div>
+      </div>
+      <div class="service-item">
+        <div class="sr">Publication Chair — 5th International Conference on Data-Driven Optimization of Complex Systems (DOCS'2023)</div>
+        <div class="so">Tianjin, China</div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:3rem">Invited Talks</h2>
+    <div class="talk-list">
+      <div class="talk-item">
+        <div class="talk-date">Jul 2024</div>
+        <div>
+          <div class="talk-title">Bayesian Optimization for Expensive Multi-objective Heterogeneous Optimization</div>
+          <div class="talk-venue">IEEE World Congress on Computational Intelligence 2024</div>
+        </div>
+      </div>
+      <div class="talk-item">
+        <div class="talk-date">Jun 2023</div>
+        <div>
+          <div class="talk-title">Federated Many-Task Bayesian Optimization &nbsp;<span class="badge badge-pink">Outstanding Presentation Award</span></div>
+          <div class="talk-venue">ABCP 2023 Annual Conference — PhD &amp; Postdoc Forum (AI &amp; Cyber Security Track)</div>
+        </div>
+      </div>
+      <div class="talk-item">
+        <div class="talk-date">Sep 2022</div>
+        <div>
+          <div class="talk-title">Knowledge Transfer Based on Particle Filters for Multi-objective Optimization</div>
+          <div class="talk-venue">PPSN 2022 Workshop on Parallelism in Knowledge Transfer</div>
+        </div>
+      </div>
+      <div class="talk-item">
+        <div class="talk-date">Jul 2020</div>
+        <div>
+          <div class="talk-title">Transfer Learning for Gaussian Process Assisted Evolutionary Bi-objective Optimization</div>
+          <div class="talk-venue">Genetic and Evolutionary Computation Conference (GECCO) 2020</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ── Footer ── -->
+<footer>
+  <p>© 2025 Xilu Wang &nbsp;·&nbsp;
+    <a href="https://github.com/xw00616" target="_blank">GitHub</a> &nbsp;·&nbsp;
+    <a href="https://www.linkedin.com/in/xilu-wang-519513265/" target="_blank">LinkedIn</a> &nbsp;·&nbsp;
+    University of Surrey, Guildford, UK
+  </p>
+</footer>
+
+
+<script>
+  /* ── Top-level tab switching ── */
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-tabs a').forEach(a => a.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.currentTarget.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ── Lab sub-tab switching ── */
+  function showSubpage(id, btn) {
+    document.querySelectorAll('.subpage').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.subnav a').forEach(a => a.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  /* ── Publication filter ── */
+  function filterPubs(type, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.pub-item').forEach(item => {
+      item.style.display =
+        (type === 'all' || item.dataset.type.includes(type)) ? '' : 'none';
+    });
+  }
+</script>
+
+</body>
+</html>
